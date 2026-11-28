@@ -30,7 +30,7 @@ in
       openFirewall = false;
 
       settings = {
-        http.address = "100.64.0.2:${toString cfg.httpPort}";
+        http.address = "${config.custom.tailscale.ip}:${toString cfg.httpPort}";
         dns = {
           bind_hosts = [ "0.0.0.0" ];
           port = 53;

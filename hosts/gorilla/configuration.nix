@@ -35,10 +35,8 @@
       graphics.enable = false;
     };
     certs.enable = true;
-    intrasites = {
-      enable = true;
-      bindIP = "100.64.0.2";
-    };
+    tailscale.ip = "100.64.0.2";
+    intrasites.enable = true;
     dyndns.enable = true;
     attic = {
       enable = true;

@@ -10,7 +10,7 @@
       openFirewall = false;
       listenAddresses = [
         {
-          addr = "100.64.0.1";
+          addr = config.custom.tailscale.ip;
           port = 22;
         }
       ];

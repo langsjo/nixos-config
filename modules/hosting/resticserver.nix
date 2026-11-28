@@ -29,7 +29,7 @@ in
     services.restic.server = {
       enable = true;
       dataDir = "/mnt/backup";
-      listenAddress = "100.64.0.2:${toString cfg.port}";
+      listenAddress = "${config.custom.tailscale.ip}:${toString cfg.port}";
       htpasswd-file = config.sops.secrets."restic_server_htpasswd".path;
       privateRepos = true;
       extraFlags = [

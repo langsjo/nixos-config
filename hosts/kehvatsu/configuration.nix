@@ -33,6 +33,7 @@
 
   custom = {
     isLaptop = true;
+    tailscale.ip = "100.64.0.1";
     programs = {
       enable = true;
       gui.enable = true;

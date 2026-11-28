@@ -12,6 +12,8 @@ in
     bindIP = lib.mkOption {
       description = "the IP address to bind caddy to";
       type = lib.types.str;
+      default = config.custom.tailscale.ip;
+      defaultText = lib.literalExpression "config.custom.tailscale.ip";
     };
     sites = lib.mkOption {
       description = "services to only host internally behind tailscale via caddy";

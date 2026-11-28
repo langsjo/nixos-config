@@ -31,7 +31,7 @@ in
           override_local_dns = true;
           base_domain = "gorillanet";
           nameservers.global = [
-            "100.64.0.2"
+            config.custom.tailscale.ip
           ];
         };
         policy.path = pkgs.writeText "headscale-policies" (
