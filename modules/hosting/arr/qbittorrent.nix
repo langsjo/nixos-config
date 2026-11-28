@@ -16,6 +16,11 @@ in
       description = "domain for webui";
       type = lib.types.str;
     };
+    caddyPorts = lib.mkOption {
+      description = "ports caddy serves the webui on";
+      type = with lib.types; nonEmptyListOf port;
+      default = [ 443 ];
+    };
     torrentPort = lib.mkOption {
       description = "qbittorrent torrenting port";
       type = lib.types.port;
@@ -51,7 +56,10 @@ in
       }
     ];
 
-    custom.intrasites.sites.${cfg.webUIDomain} = cfg.webUIPort;
+    custom.intrasites.sites.${cfg.webUIDomain} = {
+      port = cfg.webUIPort;
+      listenPorts = cfg.caddyPorts;
+    };
     custom.arr.wireguard.netnsProxies."qbittorrent" = cfg.webUIPort;
   };
 }

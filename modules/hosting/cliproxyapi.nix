@@ -19,6 +19,11 @@ in
       description = "CLIProxyAPI port";
       type = lib.types.port;
     };
+    caddyPorts = lib.mkOption {
+      description = "ports caddy serves CLIProxyAPI on";
+      type = with lib.types; nonEmptyListOf port;
+      default = [ 443 ];
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -66,7 +71,10 @@ in
       '')
     ];
 
-    custom.intrasites.sites.${cfg.domain} = cfg.port;
+    custom.intrasites.sites.${cfg.domain} = {
+      inherit (cfg) port;
+      listenPorts = cfg.caddyPorts;
+    };
     services.caddy.virtualHosts.${cfg.domain}.extraConfig = ''
       rewrite / /management.html
     '';

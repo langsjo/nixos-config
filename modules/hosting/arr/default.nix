@@ -15,6 +15,11 @@ let
       description = "domain for ${serviceName}";
       type = lib.types.str;
     };
+    caddyPorts = lib.mkOption {
+      description = "ports caddy serves ${serviceName} on";
+      type = with lib.types; nonEmptyListOf port;
+      default = [ 443 ];
+    };
   };
   mkArrSettings = port: {
     server = {
@@ -112,7 +117,11 @@ in
     };
 
     custom.intrasites.sites = lib.genAttrs' [ "prowlarr" "radarr" "sonarr" "bazarr" ] (
-      name: lib.nameValuePair cfg.${name}.domain cfg.${name}.port
+      name:
+      lib.nameValuePair cfg.${name}.domain {
+        inherit (cfg.${name}) port;
+        listenPorts = cfg.${name}.caddyPorts;
+      }
     );
 
     custom.arr.wireguard.netnsProxies = {

@@ -17,23 +17,59 @@ in
     };
     sites = lib.mkOption {
       description = "services to only host internally behind tailscale via caddy";
-      type = with lib.types; attrsOf port;
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            port = lib.mkOption {
+              description = "the local port the service listens on";
+              type = lib.types.port;
+            };
+            listenPorts = lib.mkOption {
+              description = ''
+                ports caddy serves the site on. 443 also redirects http on port 80 to https,
+                any other port only accepts https.
+              '';
+              type = with lib.types; nonEmptyListOf port;
+              default = [ 443 ];
+            };
+          };
+        }
+      );
       default = { };
     };
   };
   config = lib.mkIf cfg.enable {
+    # caddy only fails at startup on an https address on port 80
+    assertions = lib.mapAttrsToList (domain: site: {
+      assertion = !(lib.elem 80 site.listenPorts);
+      message = "custom.intrasites.sites.${domain}.listenPorts: port 80 can't serve TLS, 443 already redirects it";
+    }) cfg.sites;
+
     services.caddy = {
       enable = true;
       globalConfig = ''
         default_bind ${cfg.bindIP}
         auto_https disable_certs
       '';
-      virtualHosts = lib.mapAttrs (domain: port: {
-        extraConfig = ''
-          reverse_proxy 127.0.0.1:${toString port}
-        '';
-        useACMEHost = domain;
-      }) cfg.sites;
+      virtualHosts = lib.mapAttrs (
+        domain: site:
+        let
+          addresses = map (
+            port: if port == 443 then domain else "https://${domain}:${toString port}"
+          ) site.listenPorts;
+        in
+        {
+          hostName = lib.head addresses;
+          serverAliases = lib.tail addresses;
+          logFormat = ''
+            output file ${config.services.caddy.logDir}/access-${domain}.log
+          '';
+          extraConfig = ''
+            reverse_proxy 127.0.0.1:${toString site.port}
+          '';
+          useACMEHost = domain;
+        }
+      ) cfg.sites;
     };
 
     custom.certs = {

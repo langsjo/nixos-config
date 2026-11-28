@@ -16,6 +16,11 @@ in
       description = "jellyfin domain";
       type = lib.types.str;
     };
+    caddyPorts = lib.mkOption {
+      description = "ports caddy serves jellyfin on";
+      type = with lib.types; nonEmptyListOf port;
+      default = [ 443 ];
+    };
     hwAccDev = lib.mkOption {
       description = "device for hardware acceleration";
       type = lib.types.str;
@@ -37,6 +42,9 @@ in
     };
     systemd.services.jellyfin = config.custom.arr.wireguard.netnsConfig;
     custom.arr.wireguard.netnsProxies."jellyfin" = cfg.port;
-    custom.intrasites.sites.${cfg.domain} = cfg.port;
+    custom.intrasites.sites.${cfg.domain} = {
+      inherit (cfg) port;
+      listenPorts = cfg.caddyPorts;
+    };
   };
 }
