@@ -6,6 +6,7 @@
     ./cliproxyapi.nix
     ./certs.nix
     ./dyndns.nix
+    ./gh-gate.nix
     ./headscale.nix
     ./resticserver.nix
     ./intrasites.nix

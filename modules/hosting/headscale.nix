@@ -75,6 +75,14 @@ in
                 src = [ "tag:vimpula" ];
                 dst = [ "tag:gorilla:${toString config.custom.cliproxyapi.port}" ];
               }
+              {
+                action = "accept";
+                src = [
+                  "tag:vimpula"
+                  "tag:kehvatsu"
+                ];
+                dst = map (port: "tag:gorilla:${toString port}") config.custom.gh-gate.apiCaddyPorts;
+              }
             ];
           }
         );

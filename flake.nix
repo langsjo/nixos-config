@@ -110,5 +110,9 @@
 
     flake-templates.url = "github:langsjo/flake-templates";
     wrapper-lib.url = "github:langsjo/wrapper-lib";
+    gh-gate = {
+      url = "github:langsjo/gh-gate";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }

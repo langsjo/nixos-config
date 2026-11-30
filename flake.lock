@@ -109,6 +109,26 @@
         "type": "github"
       }
     },
+    "gh-gate": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796024999,
+        "narHash": "sha256-W2uia4ym0p8d04gOg84dfdR+7f7QvMB2QconhQLCXVI=",
+        "owner": "langsjo",
+        "repo": "gh-gate",
+        "rev": "4c5a9e4e0ce569ad5d8041cc6bbd05c0bb970e94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "langsjo",
+        "repo": "gh-gate",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -268,6 +288,7 @@
     "root": {
       "inputs": {
         "flake-templates": "flake-templates",
+        "gh-gate": "gh-gate",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "nix-index-database": "nix-index-database",

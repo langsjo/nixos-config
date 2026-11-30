@@ -58,6 +58,13 @@
       domain = "cliproxy.intra.langsjo.dev";
       port = 8317;
     };
+    gh-gate = {
+      enable = true;
+      domain = "gh-gate.intra.langsjo.dev";
+      uiPort = 8470;
+      apiPort = 8471;
+      apiCaddyPorts = [ 8472 ];
+    };
     adguardhome = {
       enable = true;
       domain = "adguard.intra.langsjo.dev";
