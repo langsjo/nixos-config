@@ -286,11 +286,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797006158,
-        "narHash": "sha256-b54Ghjb3zN4j24ge/pMd7SH6UrvBVEAF7b2rhYspfC0=",
+        "lastModified": 1797009507,
+        "narHash": "sha256-xvhUNUj8YfnOLHaIYjqe/rs5yMQUlhZ33WQ8Q44HT/Y=",
         "owner": "langsjo",
         "repo": "pipebin",
-        "rev": "5907052f8218c6ec5570a886210f223262f2a778",
+        "rev": "81af5727fdfb9b68b4a542e6a8cc86c6b1bc7de1",
         "type": "github"
       },
       "original": {
