@@ -114,5 +114,9 @@
       url = "github:langsjo/gh-gate";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pipebin = {
+      url = "github:langsjo/pipebin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }

@@ -279,6 +279,26 @@
         "type": "github"
       }
     },
+    "pipebin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796990812,
+        "narHash": "sha256-Vn8qiZBkzhTnOqNoeLN5UfAQQIc33wAeeZGATtU4t/E=",
+        "owner": "langsjo",
+        "repo": "pipebin",
+        "rev": "78a2cdaff9ac1caa88cf1ac887445f1efff2fbfe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "langsjo",
+        "repo": "pipebin",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-templates": "flake-templates",
@@ -290,6 +310,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "nixvim": "nixvim",
+        "pipebin": "pipebin",
         "sops-nix": "sops-nix",
         "wrapper-lib": "wrapper-lib"
       }

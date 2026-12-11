@@ -10,6 +10,7 @@
     ./headscale.nix
     ./resticserver.nix
     ./intrasites.nix
+    ./pipebin.nix
   ];
 
   services.nginx = {

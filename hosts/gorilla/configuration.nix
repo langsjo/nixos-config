@@ -58,6 +58,11 @@
       domain = "cliproxy.intra.langsjo.dev";
       port = 8317;
     };
+    pipebin = {
+      enable = true;
+      domain = "bin.langsjo.dev";
+      port = 8390;
+    };
     gh-gate = {
       enable = true;
       domain = "gh-gate.intra.langsjo.dev";
