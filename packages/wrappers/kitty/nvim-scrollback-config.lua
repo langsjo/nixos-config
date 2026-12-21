@@ -8,6 +8,7 @@ vim.wo.relativenumber = false
 vim.wo.signcolumn = 'no'
 vim.wo.foldcolumn = '0'
 vim.wo.statuscolumn = ''
+vim.wo.wrap = true
 
 -- terminal colours: turn kitty's colour codes into highlights
 vim.o.termguicolors = true
