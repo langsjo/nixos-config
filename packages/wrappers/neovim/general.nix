@@ -135,9 +135,11 @@
     web-devicons.enable = true; # icons for plugins
     sleuth.enable = true; # detect tabsize automatically
 
-    todo-comments.settings = {
+    todo-comments = {
       enable = true;
-      signs = false;
+      settings = {
+        signs = false;
+      };
     };
   };
 
@@ -165,7 +167,7 @@
 
       callback.__raw = ''
         function()
-          vim.highlight.on_yank()
+          vim.hl.hl_op()
         end
       '';
     }
