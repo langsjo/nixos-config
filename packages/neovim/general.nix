@@ -55,11 +55,6 @@
 
     cursorline = true;
     scrolloff = 10; # lines to keep on top/bottom of screen while scrolling
-
-    clipboard = {
-      providers.xsel.enable = true;
-      register = "unnamedplus";
-    };
   };
 
   lsp.luaConfig.content = ''
