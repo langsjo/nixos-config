@@ -14,7 +14,7 @@ in
 
   config = lib.mkIf cfg.nvim.enable {
     environment.systemPackages = [
-      myPkgs.neovim
+      myPkgs.neovim-wrapped
     ];
 
     environment.sessionVariables = {

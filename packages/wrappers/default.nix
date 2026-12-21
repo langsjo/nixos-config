@@ -25,6 +25,7 @@ let
     networkmanager_dmenu-wrapped = mkWrapper ./networkmanager_dmenu.nix;
     swayidle-wrapped = mkWrapper ./swayidle.nix;
     waybar-wrapped = mkWrapper ./waybar;
+    neovim-wrapped = import ./neovim { inherit pkgs inputs; };
   };
 in
 wrappers

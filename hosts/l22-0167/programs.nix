@@ -63,7 +63,7 @@ in
     pv
 
     customPkgs.yubikey-add-totp
-    customPkgs.neovim
+    customPkgs.neovim-wrapped
     (customPkgs.zsh-wrapped.override { aalto = true; })
     customPkgs.tmux-wrapped
     customPkgs.showcerts
