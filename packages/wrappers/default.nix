@@ -19,7 +19,7 @@ let
     tmux-wrapped = mkWrapper ./tmux.nix;
     zsh-wrapped = mkWrapper ./zsh;
     ghostty-wrapped = mkWrapper ./ghostty.nix;
-    kitty-wrapped = mkWrapper ./kitty.nix;
+    kitty-wrapped = mkWrapper ./kitty;
     niri-wrapped = mkWrapper ./niri.nix;
     niri-wrapped-nixGL = mkWrapper ./niri-nixGL.nix;
     networkmanager_dmenu-wrapped = mkWrapper ./networkmanager_dmenu.nix;

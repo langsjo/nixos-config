@@ -26,7 +26,6 @@
     };
     render-markdown.enable = true;
 
-    kitty-scrollback.enable = true;
     kitty-navigator.enable = true;
   };
 

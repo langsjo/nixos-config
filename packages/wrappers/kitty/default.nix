@@ -1,6 +1,8 @@
 {
+  lib,
   kitty,
-  vimPlugins,
+  neovim-wrapped,
+  writeText,
 }:
 {
   package = kitty;
@@ -25,10 +27,8 @@
       listen_on             unix:@mykitty
       shell_integration     enabled
 
-      action_alias                  kitty_scrollback_nvim kitten '${vimPlugins.kitty-scrollback-nvim}/python/kitty_scrollback_nvim.py'
-      map                           kitty_mod+h kitty_scrollback_nvim
-      map                           kitty_mod+g kitty_scrollback_nvim --config ksb_builtin_last_cmd_output
-      mouse_map                     ctrl+shift+right press ungrabbed combine : mouse_select_command_output : kitty_scrollback_nvim --config ksb_builtin_last_visited_cmd_output
+      map kitty_mod+h launch --type=overlay --stdin-source=@screen_scrollback --stdin-add-formatting
+        \ ${lib.getExe neovim-wrapped} -S ${./nvim-scrollback-config.lua}
       scrollback_pager_history_size 3
 
       map alt+ctrl+h   previous_tab
