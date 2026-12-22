@@ -8,6 +8,8 @@ vim.wo.relativenumber = false
 vim.wo.signcolumn = 'no'
 vim.wo.foldcolumn = '0'
 vim.wo.statuscolumn = ''
+vim.o.laststatus = 0
+vim.o.cmdheight = 0
 vim.wo.wrap = true
 
 -- terminal colours: turn kitty's colour codes into highlights
@@ -99,5 +101,5 @@ vim.cmd([[silent! keeppatterns %s/^❯\%(.*\S\)\?\zs\s\{3,}\d[0-9.dhms ]*s$//]])
 
 vim.bo.undolevels = vim.go.undolevels -- undo works from here on
 -- start at the last non-blank line
-vim.cmd('normal! G')
+vim.cmd('normal! G0zb')
 vim.fn.search('\\S', 'bcW')
