@@ -7,6 +7,17 @@
     ./plugins
     ./settings
   ];
+  luaLoader.enable = true;
+  performance = {
+    byteCompileLua = {
+      enable = true;
+      plugins = true;
+      nvimRuntime = true;
+    };
+    combinePlugins.enable = true;
+  };
+  extraConfigLua = builtins.readFile ./kitty-navigation.lua;
+
   colorschemes = {
     tokyonight = {
       enable = true;

@@ -27,8 +27,11 @@
       listen_on             unix:@mykitty
       shell_integration     enabled
 
+      # --cmd starts fetching kitty's colours before the nvim config loads, so it runs alongside it
       map kitty_mod+h launch --type=overlay --stdin-source=@screen_scrollback --stdin-add-formatting
-        \ ${lib.getExe neovim-wrapped} -S ${./nvim-scrollback-config.lua}
+        \ ${lib.getExe neovim-wrapped}
+        \ --cmd "lua _G.kitty_colors = vim.system({ 'kitten', '@', 'get-colors' }, { text = true })"
+        \ -S ${./nvim-scrollback-config.lua}
       scrollback_pager_history_size 3
 
       map alt+ctrl+h   previous_tab

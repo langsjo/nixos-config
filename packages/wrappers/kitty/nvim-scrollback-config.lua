@@ -14,8 +14,10 @@ vim.wo.wrap = true
 vim.o.termguicolors = true
 vim.api.nvim_set_hl(0, 'Normal', {}) -- terminal's own text and background colour
 
+-- _G.kitty_colors is started with --cmd in kitty.conf
+local colors = _G.kitty_colors or vim.system({ 'kitten', '@', 'get-colors' }, { text = true })
 local palette = {}
-for n, hex in vim.fn.system({ 'kitten', '@', 'get-colors' }):gmatch('color(%d+)%s+(#%x+)') do
+for n, hex in (colors:wait().stdout or ''):gmatch('color(%d+)%s+(#%x+)') do
   palette[tonumber(n)] = hex
 end
 

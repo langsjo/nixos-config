@@ -25,8 +25,6 @@
       settings.backend = "kitty";
     };
     render-markdown.enable = true;
-
-    kitty-navigator.enable = true;
   };
 
   keymaps = [
