@@ -88,7 +88,7 @@
         port = 8437;
         domain = "jelly.intra.langsjo.dev";
         public = {
-          enable = true;
+          enable = false;
           domain = "jelly.langsjo.dev";
         };
         hwAccDev = "/dev/dri/renderD128";
