@@ -44,9 +44,9 @@ in
       tinymist.enable = true;
       gh_actions_ls = {
         enable = true;
-        package = customPkgs.actions-languageserver;
+        package = pkgs.actions-languageserver;
         cmd = [
-          (lib.getExe customPkgs.actions-languageserver)
+          (lib.getExe pkgs.actions-languageserver)
           "--stdio"
         ];
       };
