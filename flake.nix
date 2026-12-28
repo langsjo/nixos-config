@@ -99,13 +99,13 @@
     };
 
     nixGL = {
-      # https://github.com/nix-community/nixGL/pull/227
-      url = "github:nix-community/nixGL/320297bd99179701d63e3670e64e636d6165afe2";
+      url = "github:nix-community/nixGL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # readd once upstream bumps nixpkgs
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
 
     flake-templates.url = "github:langsjo/flake-templates";
